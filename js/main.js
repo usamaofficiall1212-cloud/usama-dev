@@ -183,6 +183,76 @@ function renderProject(p) {
   return article;
 }
 
+function renderCompany(c) {
+  const card = el("div", "company");
+  const head = el("div", "company-head");
+  const left = el("div");
+  const titleRow = el("div", "company-title");
+  if (c.logo) {
+    const img = el("img", "company-logo");
+    img.src = c.logo; img.alt = c.name + " logo";
+    img.width = 44; img.height = 44;
+    img.loading = "lazy"; img.decoding = "async";
+    titleRow.appendChild(img);
+  }
+  titleRow.appendChild(el("h3", "", c.name));
+  left.append(titleRow, el("p", "meta", c.role + " · " + c.period));
+  head.appendChild(left);
+  if (c.link) {
+    const a = el("a", "btn", "Visit"); a.href = c.link; a.target = "_blank"; a.rel = "noopener";
+    head.appendChild(a);
+  }
+  card.appendChild(head);
+  if (c.about) {
+    const about = el("div", "company-about");
+    about.append(el("p", "company-about-label", "About the company"), el("p", "", c.about));
+    card.appendChild(about);
+  }
+  if (c.summary) card.appendChild(el("p", "company-summary", c.summary));
+  if (c.stack && c.stack.length) {
+    const tags = el("ul", "tags");
+    c.stack.forEach(t => tags.appendChild(el("li", "", t)));
+    card.appendChild(tags);
+  }
+  if (c.projects && c.projects.length) {
+    const grid = el("div", "mini-projects");
+    c.projects.forEach(p => {
+      const item = el("article", "mini-project");
+      const titleRow = el("div", "mini-project-title");
+      if (p.logo) {
+        const img = el("img", "mini-project-logo");
+        img.src = p.logo; img.alt = p.name + " logo";
+        img.width = 32; img.height = 32; img.loading = "lazy"; img.decoding = "async";
+        titleRow.appendChild(img);
+      }
+      titleRow.appendChild(el("h4", "", p.name));
+      item.appendChild(titleRow);
+      if (p.summary) item.appendChild(el("p", "", p.summary));
+      if (p.tags && p.tags.length) {
+        const tags = el("ul", "tags");
+        p.tags.forEach(t => tags.appendChild(el("li", "", t)));
+        item.appendChild(tags);
+      }
+      if (p.links && p.links.length) {
+        const actions = el("div", "actions");
+        p.links.forEach(l => {
+          const a = el("a", "btn", l.label); a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+          actions.appendChild(a);
+        });
+        item.appendChild(actions);
+      }
+      grid.appendChild(item);
+    });
+    card.appendChild(grid);
+  }
+  return card;
+}
+
+function renderCompanies(companies) {
+  const host = byId("companies");
+  companies.forEach(c => host.appendChild(renderCompany(c)));
+}
+
 function renderAbout(profile, experience) {
   byId("about-text").textContent = profile.about;
   const list = byId("timeline");
@@ -353,7 +423,7 @@ function initNavHighlight() {
 /* ---------- Scroll reveal: each item fades up once, then the observer lets go of it ---------- */
 function initReveal() {
   if (!("IntersectionObserver" in window) || reduceMotion()) return;
-  const targets = document.querySelectorAll("main h2, .project .stage, .project .info, .about > *, .timeline li, .skills > div, .contact-grid > *");
+  const targets = document.querySelectorAll("main h2, .project .stage, .project .info, .company, .about > *, .timeline li, .skills > div, .contact-grid > *");
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
@@ -466,6 +536,7 @@ function initBackground(profile) {
 /* ---------- Start ---------- */
 renderHero(PROFILE, PROJECTS);
 PROJECTS.forEach(p => byId("projects").appendChild(renderProject(p)));
+renderCompanies(COMPANIES);
 renderAbout(PROFILE, EXPERIENCE);
 renderSkills(SKILLS);
 renderContact(PROFILE);

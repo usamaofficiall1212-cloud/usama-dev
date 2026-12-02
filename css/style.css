@@ -121,7 +121,31 @@ nav a[aria-current="true"] { color: var(--ink); background: var(--surface); }
 .info .tags li, .tags li { margin: 0; padding: 0.25rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.85rem; }
 
 /* About, skills, contact */
-#about, #skills, #contact { padding: 4rem 0; border-top: 1px solid var(--line); }
+#experience, #about, #skills, #contact { padding: 4rem 0; border-top: 1px solid var(--line); }
+
+/* Experience: company card with compact project cards */
+.company { padding: 2rem; border-radius: 20px; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line)); }
+.company + .company { margin-top: 1.5rem; }
+.company-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.company-title { display: flex; align-items: center; gap: 0.75rem; }
+.company-logo { flex: none; width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: #fff; border: 1px solid var(--line); padding: 4px; }
+.company h3 { margin: 0; font: 700 1.35rem/1.2 var(--display); letter-spacing: -0.01em; }
+.company .meta { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.company-about { margin: 1rem 0 0; padding-left: 0.85rem; border-left: 2px solid color-mix(in srgb, var(--accent) 35%, var(--line)); max-width: 42rem; }
+.company-about p { margin: 0; }
+.company-about-label { margin-bottom: 0.25rem; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.company-about p:last-child { color: var(--muted); font-size: 0.95rem; }
+.company-summary { margin: 1rem 0; max-width: 42rem; color: var(--muted); }
+.company > .tags { margin-bottom: 1.5rem; }
+.mini-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.mini-project { display: flex; flex-direction: column; gap: 0.65rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.mini-project-title { display: flex; align-items: center; gap: 0.6rem; }
+.mini-project-logo { flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.mini-project h4 { margin: 0; font: 700 1.1rem var(--display); }
+.mini-project p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.mini-project .tags { margin: 0; }
+.mini-project .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.35rem; }
+.mini-project .btn { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
 .about > p { margin: 0; font-size: 1.15rem; }
 .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); }
@@ -164,11 +188,22 @@ dialog::backdrop { background: rgba(5, 6, 10, 0.88); }
   .lb-btn { width: 2.5rem; height: 2.5rem; }
 }
 
+/* Five nav links need room: drop the header LinkedIn icon on phones and tighten the bar. */
+@media (max-width: 600px) {
+  .social-top { display: none; }
+}
+@media (max-width: 480px) {
+  .bar { gap: 0.5rem; }
+  nav { gap: 0.05rem; }
+  nav a { padding: 0.3rem 0.4rem; font-size: 0.82rem; }
+  nav a::after { left: 0.4rem; right: 0.4rem; }
+}
+
 /* Small phones: compact the header so links and theme still fit */
 @media (max-width: 400px) {
   .bar { gap: 0.5rem; }
   nav { gap: 0.05rem; }
-  nav a { padding: 0.35rem 0.4rem; font-size: 0.85rem; }
+  nav a { padding: 0.3rem 0.35rem; font-size: 0.8rem; }
   nav a::after { left: 0.4rem; right: 0.4rem; }
   .theme { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
   .stage { padding: 1.75rem 1rem; }

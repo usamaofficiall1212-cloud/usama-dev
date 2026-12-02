@@ -23,12 +23,40 @@ const PROFILE = {
 };
 
 const EXPERIENCE = [
-  { role: "Software Development Intern", org: "Technology Junction (NASTP)", period: "May 2026 – Present",
-    text: "Building Flutter apps and ASP.NET Core APIs with SQL Server, including client-side data caching." },
   { role: "IT Support Trainee", org: "Pearl Continental Hotel", period: "Apr 2025 – Jul 2025",
     text: "Supported hotel systems, server backups and network troubleshooting." },
   { role: "Video Editor and Content Researcher", org: "Hashtag Media", period: "Dec 2021 – Jan 2025",
     text: "Produced video content with Premiere Pro and After Effects, and researched content strategy." }
+];
+
+/* Companies where you have shipped projects. The Experience section renders these.
+   links: [{ label, url }]. A project needs only name, summary, tags and optional links. */
+const COMPANIES = [
+  {
+    name: "Technology Junction (NASTP)",
+    role: "Software Development Intern",
+    period: "May 2026 – Present",
+    summary: "I build cross-platform Flutter apps and the ASP.NET Core APIs behind them, focused on reliable use on slow or offline networks.",
+    stack: ["Flutter", "Dart", "C#", "ASP.NET Core", "SQL Server", "EF Core"],
+    link: "https://www.technologyjunction.com.pk/",
+    about: "Technology Junction is an IT Solutions & Software Development Company delivering AI solutions, Automation, Web and Mobile Apps, BI, and IT Staffing Services for growing businesses.",
+    logo: "images/companies/technology-junction.png",
+    projects: [
+      {
+        name: "Drovby",
+        logo: "images/companies/drovby.svg",
+        summary: "Documents, service history, and fuel economy for any ride — car, bike, truck, or van. Drovby reminds you before maintenance is due and points you to top-rated garages and fuel stops nearby.",
+        tags: ["Flutter", "ASP.NET Core", "SQL Server"],
+        links: [{ label: "drovby.com", url: "https://www.drovby.com/" }]
+      },
+      {
+        name: "Attendance & Fleet Management",
+        summary: "TODO: one-line summary of what this app does and who it's for.",
+        tags: ["Flutter", "ASP.NET Core", "SQL Server"],
+        links: []
+      }
+    ]
+  }
 ];
 
 const SKILLS = {
