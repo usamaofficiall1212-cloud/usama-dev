@@ -50,6 +50,15 @@ nav a[aria-current="true"]::after { display: none; }
 
 /* Buttons */
 .btn { display: inline-block; padding: 0.7rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 500 1rem var(--body); text-decoration: none; }
+.btn.icon-btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn.icon-btn svg { flex: none; }
+
+/* LinkedIn icon links: header (icon only) and footer */
+.social-top, .social-foot { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; }
+.social-top { width: 2.25rem; height: 2.25rem; flex: none; }
+.social-foot { width: 2rem; height: 2rem; }
+.social-top svg, .social-foot svg { display: block; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 nav a[aria-current="true"] { color: var(--ink); background: var(--surface); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -164,6 +173,11 @@ dialog::backdrop { background: rgba(5, 6, 10, 0.88); }
   .theme { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
   .stage { padding: 1.75rem 1rem; }
   .phone { width: min(240px, 100%); }
+  .social-top { display: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .social-top, .social-foot { min-width: 44px; min-height: 44px; }
 }
 
 /* Contact form */
@@ -204,7 +218,8 @@ html { -webkit-tap-highlight-color: transparent; }
   nav a:hover { color: var(--ink); background: var(--surface); }
   nav a:hover::after { transform: scaleX(1); }
   .brand:hover { color: var(--accent); }
-  .theme:hover, .btn:hover { border-color: var(--accent); }
+  .theme:hover, .btn:hover, .social-top:hover, .social-foot:hover { border-color: var(--accent); }
+  .social-top:hover, .social-foot:hover { color: var(--accent); }
   .theme:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
   .btn:hover { transform: translateY(-2px); }
   .btn.primary:hover { filter: brightness(1.08); }
