@@ -167,9 +167,8 @@ function renderProject(p) {
   if (p.caseStudy || hasLinks || p.note) {
     const actions = el("div", "actions");
     if (p.caseStudy) {
-      const b = el("button", "btn primary", "Read case study");
-      b.type = "button";
-      b.addEventListener("click", () => openCase(p));
+      const b = el("a", "btn primary", "Read case study");
+      b.href = "projects/" + slugify(p.name) + ".html";
       actions.appendChild(b);
     }
     (p.links || []).forEach(l => {
